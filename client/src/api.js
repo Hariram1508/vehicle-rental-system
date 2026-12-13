@@ -19,6 +19,17 @@ async function request(path, options = {}) {
     ...options,
     headers,
   });
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
+      throw new Error(
+        'Backend API URL is not configured. Set VITE_API_URL in Vercel Environment Variables and redeploy.'
+      );
+    }
+    throw new Error(`Server returned an unexpected response (${res.status}). Check your backend API connection.`);
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || 'Something went wrong');
   return data;

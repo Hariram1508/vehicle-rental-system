@@ -32,8 +32,8 @@ export default function Home() {
   useEffect(() => {
     api
       .getVehicleLocations()
-      .then(setLocations)
-      .catch(() => {});
+      .then((data) => setLocations(Array.isArray(data) ? data : []))
+      .catch(() => setLocations([]));
   }, []);
 
   useEffect(() => {
@@ -48,10 +48,13 @@ export default function Home() {
     api
       .getVehicles(query)
       .then((data) => {
-        if (active) setVehicles(data);
+        if (active) setVehicles(Array.isArray(data) ? data : []);
       })
       .catch((err) => {
-        if (active) setError(err.message);
+        if (active) {
+          setVehicles([]);
+          setError(err.message);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);

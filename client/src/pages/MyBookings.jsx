@@ -34,7 +34,7 @@ export default function MyBookings() {
     setError('');
     try {
       const data = await api.getMyBookings();
-      setBookings(data);
+      setBookings(Array.isArray(data) ? data : []);
       setSearched(true);
     } catch (err) {
       setError(err.message);
@@ -60,7 +60,7 @@ export default function MyBookings() {
     setSearched(false);
     try {
       const data = await api.getBookings(phone.trim(), code.trim());
-      setBookings(data);
+      setBookings(Array.isArray(data) ? data : []);
       setSearched(true);
     } catch (err) {
       setError(err.message);

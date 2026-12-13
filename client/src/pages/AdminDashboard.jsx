@@ -56,9 +56,9 @@ export default function AdminDashboard({ defaultTab = 'fleet' }) {
         api.getAllVehiclesAdmin(),
         api.getAllBookingsAdmin(),
       ]);
-      setStats(statsData);
-      setVehicles(vehiclesData);
-      setBookings(bookingsData);
+      setStats(statsData && typeof statsData === 'object' ? statsData : null);
+      setVehicles(Array.isArray(vehiclesData) ? vehiclesData : []);
+      setBookings(Array.isArray(bookingsData) ? bookingsData : []);
     } catch (err) {
       setNotice({ type: 'error', text: err.message });
     } finally {
