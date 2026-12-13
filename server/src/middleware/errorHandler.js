@@ -18,6 +18,10 @@ export const errorHandler = (err, req, res, next) => {
     statusCode = 400;
     message = Object.values(err.errors).map((e) => e.message).join(', ');
   }
+  if (err.code === 11000) {
+    statusCode = 409;
+    message = 'Duplicate value already exists';
+  }
 
   res.status(statusCode).json({
     message,
