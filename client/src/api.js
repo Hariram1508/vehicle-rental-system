@@ -1,4 +1,5 @@
-const BASE = import.meta.env.VITE_API_URL || '/api';
+const rawBase = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const BASE = rawBase ? (rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`) : '/api';
 const TOKEN_KEY = 'rentwheels_token';
 
 export const getStoredToken = () => localStorage.getItem(TOKEN_KEY) || '';
